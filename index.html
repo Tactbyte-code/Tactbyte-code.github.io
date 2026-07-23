@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pramathesh Barua College, Gauripur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F2E7;
+    --paper:#FBF8F1;
+    --sand:#EFE2C8;
+    --green-deep:#1E3A2C;
+    --green:#2B5240;
+    --green-soft:#3E6B54;
+    --rust:#A6432E;
+    --gold:#C08A2E;
+    --ink:#1D1B14;
+    --ink-soft:#514B3C;
+    --line:rgba(29,27,20,0.14);
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--green-deep);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Work Sans',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.16em;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--rust);
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 28px;
+    border-radius:2px;
+    font-weight:600;
+    font-size:0.88rem;
+    letter-spacing:0.02em;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep);}
+  .btn-primary:hover{background:var(--green);}
+  .btn-ghost{background:transparent;color:var(--green-deep);border-color:var(--green-deep);}
+  .btn-ghost:hover{background:var(--green-deep);color:var(--cream);}
+  .btn-light{background:var(--cream);color:var(--green-deep);border-color:var(--cream);}
+  .btn-light:hover{background:transparent;color:var(--cream);border-color:var(--cream);}
+
+  /* ===== gamosa stripe divider ===== */
+  .stripe{
+    height:14px;
+    width:100%;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--rust) 0px, var(--rust) 4px,
+        transparent 4px, transparent 8px);
+    opacity:0.85;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,242,231,0.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--green-deep);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-family:'Fraunces',serif;font-weight:700;font-size:1.1rem;
+    flex-shrink:0;
+  }
+  .brand-text{line-height:1.15;}
+  .brand-text .name{font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem;color:var(--green-deep);}
+  .brand-text .sub{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+  nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0;}
+  nav ul a{font-size:0.86rem;font-weight:600;color:var(--ink);position:relative;padding-bottom:4px;}
+  nav ul a:hover{color:var(--rust);}
+  .nav-links{display:flex;align-items:center;gap:34px;}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--green-deep);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    background:var(--green-deep);
+    color:var(--cream);
+    overflow:hidden;
+    padding:90px 0 0;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 82% 18%, rgba(192,138,46,0.28), transparent 45%),
+      radial-gradient(circle at 8% 90%, rgba(166,67,46,0.25), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;padding:0 32px 70px;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;
+    position:relative;z-index:2;align-items:center;
+  }
+  .hero h1{
+    color:var(--cream);
+    font-size:clamp(2.4rem, 4.6vw, 3.6rem);
+    line-height:1.06;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);}
+  .hero p{max-width:480px;color:rgba(247,242,231,0.82);font-size:1.05rem;margin-bottom:30px;}
+  .hero .eyebrow{color:var(--gold);}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+
+  .hero-figure{
+    position:relative;
+    aspect-ratio:4/5;
+    border:1px solid rgba(247,242,231,0.25);
+    border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg, #274a38, #16281f);
+    overflow:hidden;
+  }
+  .hero-figure .est{
+    text-align:center;
+  }
+  .hero-figure .est .yr{
+    font-family:'Fraunces',serif;font-size:5.2rem;font-weight:600;color:var(--gold);line-height:1;
+  }
+  .hero-figure .est .lbl{
+    letter-spacing:0.22em;text-transform:uppercase;font-size:0.72rem;color:rgba(247,242,231,0.7);margin-top:10px;
+  }
+  .hero-figure .rings{
+    position:absolute;inset:0;
+    background-image:repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 34px, rgba(192,138,46,0.14) 35px);
+  }
+
+  /* stat bar */
+  .stats{
+    background:var(--rust);color:var(--cream);
+    position:relative;z-index:2;
+  }
+  .stats .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:26px 32px;flex-wrap:wrap;gap:20px;
+  }
+  .stat{text-align:left;}
+  .stat .num{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:600;}
+  .stat .lbl{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.9;}
+  .stat-divider{width:1px;height:38px;background:rgba(247,242,231,0.35);}
+
+  /* ===== Section basics ===== */
+  section{padding:96px 0;}
+  .section-head{max-width:640px;margin-bottom:52px;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-top:10px;}
+  .section-head p{color:var(--ink-soft);margin-top:14px;font-size:1.02rem;}
+  .panel{background:var(--sand);}
+  .panel-white{background:var(--paper);}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .about-copy p{color:var(--ink-soft);margin-bottom:16px;}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:4px;padding:30px;
+  }
+  .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:6px;}
+  .mv-grid h4{font-size:1.05rem;color:var(--rust);margin-bottom:12px;}
+  .mv-grid ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:0.94rem;}
+  .mv-grid li{margin-bottom:8px;}
+  .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  .badge{
+    font-size:0.76rem;font-weight:600;padding:7px 13px;border-radius:20px;
+    background:var(--green-deep);color:var(--cream);
+  }
+
+  /* timeline */
+  .timeline{
+    position:relative;margin-top:20px;
+    display:flex;overflow-x:auto;gap:0;padding-bottom:20px;
+  }
+  .tl-item{
+    flex:0 0 auto;width:220px;padding-right:36px;position:relative;
+  }
+  .tl-item::before{
+    content:"";position:absolute;top:10px;left:0;right:36px;height:2px;background:var(--line);
+  }
+  .tl-item:first-child::before{left:0;}
+  .tl-item .dot{
+    width:12px;height:12px;border-radius:50%;background:var(--rust);
+    position:absolute;top:5px;left:0;
+  }
+  .tl-item .yr{font-family:'Fraunces',serif;font-weight:600;color:var(--green-deep);font-size:1.3rem;display:block;margin-top:26px;}
+  .tl-item .txt{color:var(--ink-soft);font-size:0.88rem;margin-top:6px;}
+
+  /* academics */
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:10px;}
+  .prog-card{background:var(--white);border:1px solid var(--line);padding:28px;border-radius:4px;}
+  .prog-card .tag{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);font-weight:700;}
+  .prog-card h3{font-size:1.3rem;margin:10px 0 12px;}
+  .prog-card ul{margin:0;padding-left:18px;color:var(--ink-soft);font-size:0.92rem;}
+  .prog-card li{margin-bottom:6px;}
+
+  .honours-table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--white);border:1px solid var(--line);}
+  .honours-table th,.honours-table td{
+    text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:0.92rem;
+  }
+  .honours-table th{background:var(--green-deep);color:var(--cream);font-weight:600;font-family:'Fraunces',serif;}
+  .honours-table tr:last-child td{border-bottom:none;}
+
+  /* admissions */
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:10px;}
+  .step{position:relative;padding-top:6px;}
+  .step .n{
+    font-family:'Fraunces',serif;font-size:2.4rem;color:var(--sand);font-weight:700;
+    -webkit-text-stroke:1.5px var(--rust);
+  }
+  .step h4{margin-top:6px;font-size:1.02rem;color:var(--green-deep);}
+  .step p{color:var(--ink-soft);font-size:0.88rem;margin-top:6px;}
+  .fee-box{
+    margin-top:44px;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;
+    background:var(--green-deep);color:var(--cream);border-radius:6px;padding:40px;
+  }
+  .fee-box h3{color:var(--gold);font-size:1.3rem;}
+  .fee-box ul{padding-left:18px;color:rgba(247,242,231,0.86);font-size:0.92rem;}
+  .fee-box li{margin-bottom:8px;}
+  .portal-list{display:flex;flex-direction:column;gap:12px;}
+  .portal-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;background:rgba(247,242,231,0.08);border:1px solid rgba(247,242,231,0.2);border-radius:4px;
+  }
+  .portal-item span{font-weight:600;font-size:0.9rem;}
+  .portal-item a{color:var(--gold);font-size:0.82rem;font-weight:700;}
+
+  /* departments */
+  .dept-filter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;}
+  .dept-filter button{
+    border:1px solid var(--line);background:var(--white);padding:8px 16px;border-radius:20px;
+    font-size:0.8rem;font-weight:600;cursor:pointer;color:var(--ink-soft);
+  }
+  .dept-filter button.active{background:var(--green-deep);color:var(--cream);border-color:var(--green-deep);}
+  .dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  details.dept{
+    background:var(--white);border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  }
+  details.dept[open]{border-color:var(--rust);}
+  details.dept summary{
+    list-style:none;cursor:pointer;padding:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  }
+  details.dept summary::-webkit-details-marker{display:none;}
+  details.dept summary .dname{font-family:'Fraunces',serif;font-weight:600;font-size:1.08rem;color:var(--green-deep);}
+  details.dept summary .dyear{font-size:0.75rem;color:var(--rust);font-weight:700;letter-spacing:0.04em;text-transform:uppercase;display:block;margin-top:4px;}
+  details.dept summary .chev{font-size:1.1rem;color:var(--rust);transition:transform .2s;flex-shrink:0;}
+  details.dept[open] summary .chev{transform:rotate(45deg);}
+  .dept-body{padding:0 22px 24px;color:var(--ink-soft);font-size:0.9rem;border-top:1px solid var(--line);padding-top:16px;}
+  .dept-body .hod{font-weight:600;color:var(--ink);margin-top:12px;display:block;font-size:0.86rem;}
+
+  /* facilities */
+  .fac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .fac-card{
+    background:var(--white);padding:26px 22px;border-radius:4px;border:1px solid var(--line);
+  }
+  .fac-card .ico{
+    width:38px;height:38px;border-radius:50%;background:var(--sand);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--rust);font-weight:700;font-family:'Fraunces',serif;
+  }
+  .fac-card h4{font-size:1rem;margin-bottom:8px;}
+  .fac-card p{font-size:0.86rem;color:var(--ink-soft);margin:0;}
+
+  .lib-strip{
+    margin-top:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+    background:var(--green-deep);color:var(--cream);padding:34px 40px;border-radius:6px;
+  }
+  .lib-strip h3{color:var(--cream);font-size:1.3rem;}
+  .lib-strip p{color:rgba(247,242,231,0.78);margin:6px 0 0;max-width:520px;font-size:0.92rem;}
+
+  /* administration */
+  .admin-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:50px;}
+  .principal-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:32px;}
+  .principal-card .role{color:var(--rust);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;}
+  .principal-card h3{margin-top:10px;font-size:1.5rem;}
+  .principal-card .qual{color:var(--ink-soft);font-size:0.9rem;margin-top:6px;}
+  .gov-list{margin:0;padding:0;list-style:none;}
+  .gov-list li{
+    padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;
+  }
+  .gov-list li .role-name{font-weight:600;min-width:150px;color:var(--green-deep);font-size:0.92rem;}
+  .gov-list li p{margin:0;color:var(--ink-soft);font-size:0.88rem;}
+
+  /* contact */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;}
+  .contact-card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:34px;}
+  .contact-row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .lbl{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--rust);font-weight:700;min-width:90px;}
+  .contact-row .val{color:var(--ink-soft);font-size:0.92rem;}
+  .map-box{
+    background:var(--green-deep);border-radius:4px;min-height:100%;display:flex;align-items:center;justify-content:center;color:var(--cream);
+    position:relative;overflow:hidden;padding:30px;
+  }
+  .map-box::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, rgba(192,138,46,0.08) 0 2px, transparent 2px 20px);}
+  .map-box .m-inner{position:relative;z-index:1;text-align:center;}
+  .map-box .m-inner .pin{font-size:2.2rem;color:var(--gold);}
+  .map-box .m-inner p{color:rgba(247,242,231,0.85);font-size:0.9rem;margin-top:10px;max-width:280px;}
+
+  /* footer */
+  footer{background:var(--ink);color:rgba(247,242,231,0.7);padding:60px 0 26px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;}
+  .foot-grid h5{color:var(--cream);font-family:'Fraunces',serif;font-size:1rem;margin-bottom:16px;}
+  .foot-grid ul{list-style:none;padding:0;margin:0;}
+  .foot-grid li{margin-bottom:10px;font-size:0.86rem;}
+  .foot-grid a:hover{color:var(--gold);}
+  .foot-brand p{font-size:0.86rem;max-width:280px;color:rgba(247,242,231,0.6);}
+  .foot-bottom{
+    max-width:1180px;margin:40px auto 0;padding:22px 32px 0;border-top:1px solid rgba(247,242,231,0.14);
+    display:flex;justify-content:space-between;font-size:0.78rem;color:rgba(247,242,231,0.5);flex-wrap:wrap;gap:10px;
+  }
+
+  /* responsive */
+  @media (max-width:920px){
+    .nav-links{position:fixed;top:78px;left:0;right:0;background:var(--paper);flex-direction:column;align-items:flex-start;padding:24px 32px;gap:20px;border-bottom:1px solid var(--line);display:none;}
+    .nav-links.open{display:flex;}
+    nav ul{flex-direction:column;gap:16px;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-figure{max-width:320px;margin:0 auto;}
+    .about-grid,.admin-grid,.contact-wrap{grid-template-columns:1fr;}
+    .prog-grid,.fac-grid,.dept-grid{grid-template-columns:1fr 1fr;}
+    .steps{grid-template-columns:1fr 1fr;}
+    .stats .wrap{justify-content:flex-start;gap:34px;}
+    .fee-box{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:600px){
+    .wrap,.hero-inner{padding-left:20px;padding-right:20px;}
+    section{padding:64px 0;}
+    .prog-grid,.fac-grid,.dept-grid,.steps{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="brand">
+      <div class="brand-mark">PB</div>
+      <div class="brand-text">
+        <div class="name">Pramathesh Barua College</div>
+        <div class="sub">Gauripur &middot; Est. 1964</div>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://assamadmission.samarth.ac.in/" class="btn btn-primary" style="padding:11px 22px;">Apply Now</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:64px;">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Gauripur &middot; Dhubri &middot; Assam</span>
+        <h1>Sixty years of shaping <em>Gauripur's</em> brightest minds.</h1>
+        <p>Affiliated to Gauhati University, Pramathesh Barua College has offered inclusive Higher Secondary and Degree education in Arts and Commerce since 1964 &mdash; built for students who will carry this region forward.</p>
+        <div class="hero-cta">
+          <a href="#academics" class="btn btn-light">Explore Programmes</a>
+          <a href="#admissions" class="btn btn-ghost" style="border-color:rgba(247,242,231,0.4);color:var(--cream);">Admission Process</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <div class="rings"></div>
+        <div class="est">
+          <span class="yr">1964</span>
+          <span class="lbl">Year Established</span>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="wrap">
+        <div class="stat"><div class="num">15+</div><div class="lbl">Academic Departments</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num">500+</div><div class="lbl">UG Intake / Semester</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num">2(f) &amp; 12(B)</div><div class="lbl">UGC Recognised</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num">1964</div><div class="lbl">Deficit Grant-in-Aid, 1969</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">About the College</span>
+        <h2>Named for a son of Gauripur, built for the region's future.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>Pramathesh Barua College was established on <strong>1 June 1964</strong>, named after Rajkumar Pramathesh Chandra Barua, a proud son of Gauripur. The institution was founded to promote the intellectual and cultural ethos of Gauripur in the erstwhile Goalpara district of Western Assam.</p>
+          <p>The college is affiliated to <strong>Gauhati University, Guwahati</strong>, recognised under Sections 2(f) and 12(B) of the UGC Act 1956, and was taken over by the Government of Assam under the deficit grant-in-aid system in 1969.</p>
+          <div class="badge-row">
+            <span class="badge">Gauhati University Affiliated</span>
+            <span class="badge">UGC 2(f) &amp; 12(B)</span>
+            <span class="badge">Govt. Deficit Grant-in-Aid, 1969</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mv-grid">
+            <div>
+              <h4>Mission</h4>
+              <ul>
+                <li>Provide "inclusive education" to reach the unreached.</li>
+                <li>Weave a symbiotic culture of the indigenous and the global.</li>
+                <li>Expand development skills and generate employability.</li>
+                <li>Collaborate with stakeholders for quality education.</li>
+                <li>Nurture the spirit of democracy, peace, and progress.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Vision</h4>
+              <ul>
+                <li>Create access to affordable, quality education.</li>
+                <li>Inculcate values and identify hidden talents.</li>
+                <li>Work for equity among socio-economically disadvantaged groups.</li>
+                <li>Evolve a Holistic Educational Eco-System.</li>
+                <li>Shape students into future leaders and good human beings.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- timeline -->
+      <div style="margin-top:64px;">
+        <span class="eyebrow">A Timeline of Growth</span>
+        <div class="timeline">
+          <div class="tl-item"><span class="dot"></span><span class="yr">1964</span><p class="txt">College founded; Assamese, Economics, English &amp; History departments begin.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">1966</span><p class="txt">Honours/Major programme introduced in Assamese under Gauhati University.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">1969</span><p class="txt">Taken over by the Govt. of Assam under the deficit grant-in-aid system.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">1979</span><p class="txt">Commerce stream introduced at HS level; Accountancy dept. established.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">1984</span><p class="txt">B.Com degree programme launched to meet growing commerce demand.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">2003</span><p class="txt">Department of Finance established within the Commerce stream.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">2007</span><p class="txt">Mathematics becomes an independent department as Commerce reorganises.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">2012</span><p class="txt">Management established as an independent department.</p></div>
+          <div class="tl-item"><span class="dot"></span><span class="yr">2020&ndash;24</span><p class="txt">NEP 2020 adopted; FYUGP rolled out across Major &amp; Minor programmes.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMICS -->
+  <section id="academics" class="panel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Academics &amp; Courses</span>
+        <h2>Higher Secondary and Degree courses in Arts &amp; Commerce.</h2>
+        <p>Programmes run under the Four Year Under Graduate Programme (FYUGP) / CBCS framework, following NEP 2020.</p>
+      </div>
+
+      <div class="prog-grid">
+        <div class="prog-card">
+          <span class="tag">Undergraduate</span>
+          <h3>B.A. &amp; B.Com</h3>
+          <ul>
+            <li>Three Year Degree Course (TDC) / FYUGP under NEP 2020</li>
+            <li>B.A. intake: 350 per semester</li>
+            <li>B.Com intake: 150 per semester</li>
+          </ul>
+        </div>
+        <div class="prog-card">
+          <span class="tag">Higher Secondary</span>
+          <h3>Arts &amp; Commerce (+2)</h3>
+          <ul>
+            <li>Intake: 150 (Arts), 150 (Commerce)</li>
+            <li>Arts: English, MIL, Economics, Education, History, Mathematics, Logic &amp; Philosophy, Political Science, Classics</li>
+            <li>Commerce: Accountancy, Business Studies, Banking, Commercial Maths, Statistics, Economics</li>
+          </ul>
+        </div>
+        <div class="prog-card">
+          <span class="tag">Admission Portals</span>
+          <h3>Apply Online</h3>
+          <ul>
+            <li>UG admissions via the SAMARTH Portal</li>
+            <li>HS admissions via the DARPAN Portal</li>
+            <li>Merit-based selection for Honours &amp; Regular seats</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <h3 style="font-size:1.25rem;">Honours / Major &mdash; Intake Capacity</h3>
+        <table class="honours-table">
+          <thead><tr><th>Subject</th><th>Seats</th><th>Subject</th><th>Seats</th></tr></thead>
+          <tbody>
+            <tr><td>Political Science</td><td>60</td><td>Accountancy</td><td>40</td></tr>
+            <tr><td>English</td><td>50</td><td>Finance</td><td>40</td></tr>
+            <tr><td>Assamese</td><td>40</td><td>Human Resource Management</td><td>40</td></tr>
+            <tr><td>History</td><td>40</td><td>Philosophy</td><td>30</td></tr>
+            <tr><td>Economics (Dual Stream)</td><td>40</td><td>Education</td><td>30</td></tr>
+            <tr><td>Bengali</td><td>20</td><td>&mdash;</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section id="admissions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Admission &amp; Fees</span>
+        <h2>A straightforward, merit-based admission process.</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h4>Notification</h4><p>Published on the College Notice Board and website.</p></div>
+        <div class="step"><span class="n">02</span><h4>Merit List</h4><p>Merit-based admission for TDC Honours, Regular, and HS programmes.</p></div>
+        <div class="step"><span class="n">03</span><h4>Apply Online</h4><p>FYUGP via SAMARTH; Higher Secondary via DARPAN.</p></div>
+        <div class="step"><span class="n">04</span><h4>Documents</h4><p>Marksheet, Pass Certificate, Admit Card, Photographs, Caste &amp; Income Certificates.</p></div>
+      </div>
+
+      <div class="fee-box">
+        <div>
+          <h3>Fee Waiver Scheme</h3>
+          <ul>
+            <li>Admission fees follow Govt. of Assam &amp; Gauhati University guidelines.</li>
+            <li>Available to students with parental annual income under Rs. 2.00 lakh.</li>
+            <li>Eligibility: regular students with 75% attendance and no back papers.</li>
+            <li>Requires an Income Certificate from the Revenue Circle Officer, Ration Card, and a commitment to plant a sapling.</li>
+          </ul>
+        </div>
+        <div class="portal-list">
+          <div class="portal-item"><span>SAMARTH &mdash; UG Admission</span><a href="https://assamadmission.samarth.ac.in/" target="_blank" rel="noopener">Visit &rarr;</a></div>
+          <div class="portal-item"><span>DARPAN &mdash; HS Admission</span><a href="https://darpan.ahseconline.in/" target="_blank" rel="noopener">Visit &rarr;</a></div>
+          <div class="portal-item"><span>Anti-Ragging</span><a href="https://antiragging.in/" target="_blank" rel="noopener">Visit &rarr;</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPARTMENTS -->
+  <section id="departments" class="panel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Departments</span>
+        <h2>Fifteen departments, one shared academic tradition.</h2>
+        <p>Every department traces its roots to the college's founding streams in Arts and Commerce. Tap a card to read more.</p>
+      </div>
+
+      <div class="dept-grid">
+
+        <details class="dept">
+          <summary><div><span class="dname">Assamese</span><span class="dyear">Est. 1964</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Offers Arts (1964) and Commerce (1979) stream teaching; Honours/Major introduced in 1966. Focused on Assamese language, literature and cultural leadership.
+          <span class="hod">HOD: Dr. Akhtarul Islam &middot; 5 faculty</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Accountancy</span><span class="dyear">Est. 1979</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Builds theoretical knowledge, practical skills and professional ethics for careers in accounting, taxation, auditing, banking and entrepreneurship.
+          <span class="hod">HOD: Dr. Abu Taher Sheikh &middot; 4 faculty</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Arabic</span><span class="dyear">Est. 2002</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Offers Regular (Pass) courses from Higher Secondary to Undergraduate level; ran on a non-sanctioned teacher until 2018. A Major programme is planned as faculty strength grows.
+          <span class="hod">1 sanctioned faculty member</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Bengali</span><span class="dyear">Higher Secondary &amp; UG</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Offers undergraduate and higher secondary education in Bengali language and literature, with a focus on literary studies and cultural awareness.
+          <span class="hod">2 faculty members</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Economics</span><span class="dyear">Est. 1964</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Began as a General Course; Honours introduced in 1970. Emphasises Economics as a multidisciplinary subject with growing global relevance, plus active UGC-sponsored minor research projects.
+          <span class="hod">HOD: Dulal Chandra Karmakar &middot; 5 faculty</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Education</span><span class="dyear">Est. 2004</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Started as a Non-Sanctioned Department; Honours/Major introduced 2015&ndash;16. Now runs Major &amp; Minor programmes under FYUGP (NEP 2020), plus skill-based and add-on courses.
+          <span class="hod">HOD: Dr. Hasanur Rahman &middot; 2 faculty</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">English</span><span class="dyear">Est. 1964</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Offers B.A. English Honours plus core, communicative and business English across both UG and Higher Secondary levels for Arts and Commerce students.
+          <span class="hod">5 faculty members</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Finance</span><span class="dyear">Est. 2003</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Grew out of the Commerce stream (HS 1979, B.Com 1984&ndash;85) to meet demand for finance-focused study &mdash; banking, accounting and financial management.
+          <span class="hod">4 faculty members</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Hindi</span><span class="dyear">Est. 1999</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Runs Higher Secondary and Undergraduate Regular/Pass courses affiliated with AHSEC and Gauhati University, currently sustained by a single dedicated faculty member.
+          <span class="hod">1 faculty member</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">History</span><span class="dyear">Est. 1964</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">One of the college's founding departments, offering BA Major (Honours) and BA Regular courses under Gauhati University with a strong tradition of student-centred teaching.
+          <span class="hod">HOD: Mrs. Duori Dolisa Choudhury</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Mathematics</span><span class="dyear">Est. 2007</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Evolved from Commercial Arithmetic (1979) and Business Mathematics (1988); became independent in 2007, now serving both Arts and Commerce students.
+          <span class="hod">HOD: Dr. Abu Taher Mollah</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Management</span><span class="dyear">Est. 2012</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Split out from a single Commerce department in 2012 to focus on Human Resource Management and business administration studies.
+          <span class="hod">HOD: Miss Pinky Gogoi</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Philosophy</span><span class="dyear">BA Major &amp; General</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Trains students in classical and contemporary philosophical traditions, critical reasoning, and ethical application to social and professional life.
+          <span class="hod">HOD: Dr. Aminur Islam Sk</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Political Science</span><span class="dyear">Honours Intake: 60</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">The college's largest Honours intake, run by a five-member faculty team covering political theory, governance and public administration.
+          <span class="hod">HOD: Mr. Buddhadev Basumatary &middot; 5 faculty</span></div>
+        </details>
+
+        <details class="dept">
+          <summary><div><span class="dname">Sanskrit</span><span class="dyear">Est. 2004</span></div><span class="chev">+</span></summary>
+          <div class="dept-body">Established to impart higher education in Sanskrit literature; currently offers Regular (Pass) courses only, led by a non-sanctioned teacher.
+          <span class="hod">Regular course only</span></div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section id="facilities">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Facilities</span>
+        <h2>Everything a student needs, on one campus.</h2>
+      </div>
+      <div class="fac-grid">
+        <div class="fac-card"><div class="ico">H</div><h4>Hostel</h4><p>On-campus accommodation with data available on request.</p></div>
+        <div class="fac-card"><div class="ico">S</div><h4>Sports &amp; Gymkhana</h4><p>Dedicated sports facilities and gymkhana for student athletics.</p></div>
+        <div class="fac-card"><div class="ico">L</div><h4>Language &amp; Computer Labs</h4><p>Hands-on labs supporting language study and computer literacy.</p></div>
+        <div class="fac-card"><div class="ico">G</div><h4>Grievance Redressal</h4><p>A formal cell for student grievances and welfare support.</p></div>
+        <div class="fac-card"><div class="ico">C</div><h4>Common Rooms</h4><p>Separate Girls' and Boys' common rooms across campus.</p></div>
+        <div class="fac-card"><div class="ico">$</div><h4>Scholarships</h4><p>Assistance for eligible students alongside the fee waiver scheme.</p></div>
+        <div class="fac-card"><div class="ico">U</div><h4>Union Office</h4><p>A student union office supporting campus life and activities.</p></div>
+        <div class="fac-card"><div class="ico">E</div><h4>Extra-Curricular Centres</h4><p>Spaces dedicated to co-curricular and cultural activities.</p></div>
+      </div>
+
+      <div class="lib-strip">
+        <div>
+          <h3>Alokesh Ch. Barua Central Library</h3>
+          <p>Established 1964, renamed in 2012 in honour of Prof. Alokesh Ch. Barua. Offers a Digital Library, e-resources, question paper archives and Best Reader Awards.</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.85rem;color:rgba(247,242,231,0.85);">Librarian: Mr. Tilak Sarma</div>
+          <div style="font-size:0.85rem;color:var(--gold);margin-top:4px;">9864436261</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMINISTRATION -->
+  <section id="administration" class="panel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Administration &amp; Governance</span>
+        <h2>Led by faculty, guided by a governing body.</h2>
+      </div>
+      <div class="admin-grid">
+        <div class="principal-card">
+          <span class="role">Principal &amp; Secretary</span>
+          <h3>Dr. Kalyan Das</h3>
+          <p class="qual">MA, M.Phil, Ph.D &middot; Associate Professor, Department of English</p>
+          <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--line);">
+            <span class="role">Internal Quality Assurance Cell</span>
+            <p class="qual" style="margin-top:8px;">Maintains sustained quality enhancement across academics and administration.</p>
+          </div>
+        </div>
+        <ul class="gov-list">
+          <li><span class="role-name">President</span><p>An eminent figure from the field of Education &mdash; currently Sri Dhirendra Nath Roy.</p></li>
+          <li><span class="role-name">Secretary</span><p>The Principal of the college serves as Secretary to the Governing Body.</p></li>
+          <li><span class="role-name">University Nominees</span><p>Members nominated by the affiliating university, Gauhati University.</p></li>
+          <li><span class="role-name">Guardian &amp; Teacher Reps</span><p>Guardian representatives and elected teachers' representatives.</p></li>
+          <li><span class="role-name">Staff &amp; Donor Reps</span><p>Non-teaching staff representative and a donor member.</p></li>
+          <li><span class="role-name">Special Invitee</span><p>The local MLA sits as a special invitee; the Librarian is an ex-officio member.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Get in Touch</span>
+        <h2>Visit, call, or write to us.</h2>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <div class="contact-row"><span class="lbl">Address</span><span class="val">Pramathesh Barua College, Gauripur, Dhubri, Assam, India</span></div>
+          <div class="contact-row"><span class="lbl">Phone</span><span class="val">03662-281436 &middot; +91 80110 37499</span></div>
+          <div class="contact-row"><span class="lbl">Email</span><span class="val">admin@pbcollege.ac.in &middot; pbcollegefeedback@gmail.com</span></div>
+          <div class="contact-row"><span class="lbl">Website</span><span class="val"><a href="https://pbcollege.ac.in/" target="_blank" rel="noopener">pbcollege.ac.in</a></span></div>
+          <div class="contact-row"><span class="lbl">Portals</span><span class="val">SAMARTH (UG) &middot; DARPAN (HS) &middot; Anti-Ragging</span></div>
+        </div>
+        <div class="map-box">
+          <div class="m-inner">
+            <div class="pin">&#9679;</div>
+            <p>Gauripur, Dhubri District, Western Assam &mdash; on the banks of the Brahmaputra valley.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="stripe"></div>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <h5>Pramathesh Barua College</h5>
+      <p>Gauripur, Dhubri, Assam &mdash; affiliated to Gauhati University since 1964. Inclusive education, indigenous and global.</p>
+    </div>
+    <div>
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Admissions</h5>
+      <ul>
+        <li><a href="https://assamadmission.samarth.ac.in/" target="_blank" rel="noopener">SAMARTH Portal</a></li>
+        <li><a href="https://darpan.ahseconline.in/" target="_blank" rel="noopener">DARPAN Portal</a></li>
+        <li><a href="https://antiragging.in/" target="_blank" rel="noopener">Anti-Ragging</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li>03662-281436</li>
+        <li>admin@pbcollege.ac.in</li>
+        <li>Gauripur, Dhubri, Assam</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; Pramathesh Barua College, Gauripur. All rights reserved.</span>
+    <span>Affiliated to Gauhati University &middot; UGC 2(f) &amp; 12(B)</span>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+</script>
+
+</body>
+</html>
